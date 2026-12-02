@@ -1,0 +1,6 @@
+Change Component Designator: OldDesignator=D1 NewDesignator=D2
+Added Pin To Net: NetName=NetD2_1 Pin=D2-1
+Added Pin To Net: NetName=NetD2_1 Pin=L1-1
+Added Pin To Net: NetName=NetD2_1 Pin=U2-1
+Added Net: Name=NetD2_1
+Added Member To Class: ClassName=RAD_V3_MCU Member=Component D2 60V Rated

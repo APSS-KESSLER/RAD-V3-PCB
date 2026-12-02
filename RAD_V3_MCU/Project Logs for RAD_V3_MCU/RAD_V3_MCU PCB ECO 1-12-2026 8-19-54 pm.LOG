@@ -1,0 +1,20 @@
+Added Component: Designator=L1(CAPACITOR_0805_2012M-70N)
+Add component (AddParameter): Name = "DC Resistance"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Power"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Rated Current"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Saturation Current"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Self-Resonant Frequency"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier 1"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier 1 Part No."; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier 2"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier 2 Part No."; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Temp Range"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Temperature Coefficient"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Type"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "2.7uH"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=3V3 Pin=L1-2
+Add Net: Net with name "NetD1_1" already exists
+Added Member To Class: ClassName=RAD_V3_MCU Member=Component D1 B38G3RGB-10D0003H2U1930
+Added Member To Class: ClassName=RAD_V3_MCU Member=Component L1 2.7uH

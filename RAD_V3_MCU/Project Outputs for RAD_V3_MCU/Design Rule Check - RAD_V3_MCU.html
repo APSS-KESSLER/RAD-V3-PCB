@@ -1,0 +1,561 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2/12/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">1:19:56 pm</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc" class="file"><acronym title="C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc">C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">71</td></tr>
+</table>
+</td>
+</table><a name="IDG50VOJJS3CYBNFM2P5IS4YUHYHRCJ0SIWGMDBLGYMVAQOSUSXIJF"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID0DE5QKIXQN5YOA5B20MDVODTBM3OI4YK2EMBRCC1LMZF2XSNUQ5G">Clearance Constraint (Gap=0.152mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDEJNL4AREOQ2GH0ADYGZXMRNVUGT3Z5EYET41TMETN40ZVFRLWNRE">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDIKOLLYOQHBKJMIK0TZ2WOO4RRFNIT1XGZ3R5IF5LK53CTBLPPRC">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDOLHXSHTKC3JEGLGLGZTNGBC3HGFPSTITNGCH1QPXHZ31EFS3NAJE">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKK3HWO3H1BL0JI4EEJR3COZLOLZ2WLZLRKX2XAKCL1I4NVVEBNVG">Width Constraint (Min=0.15mm) (Max=25.4mm) (Preferred=0.3mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDI0M3QYHKPKRVBT2V4LP5PVVCFF3NJLDT0UO3ZOL3KMWWSSRHIN2I">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXP1BOJKRALU1PUKRH5CLFQAJZLNHRJQRYIHN0DEQPA4HAG3VY3TC">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID2B3UIGEIA4MGLETVPMUHVL1XWEI5MEXTHGVQUWFAYJLVAQGKIA5P">Minimum Annular Ring (Minimum=0.15mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDELFCZJMB1CBWCEJR541B41QSEEOKIH2QVNDDASH5ILIIUMQGOHZM">Hole Size Constraint (Min=0.3mm) (Max=6.2mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHRM3E5CNR0I2NNSLVYTZTEKFZKAQTHPFN4ETIRL2TTDSZ4IVC00F">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDYE2UMX1WNNK0GCUUPBZQL3L4MZ4PBNWHYA30QHR3OMTZZI3X3FH">Minimum Solder Mask Sliver (Gap=0.1mm) (All),(All)</a></td>
+<td class="column2">66</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDQ4ZB2HZ3UXLGEZ5IQTPT1OSQXEWH3V1OKI1WUSDKPUJHMQASHJH">Silk To Solder Mask (Clearance=0.1mm) (IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPRB3UFHPROLUTYD3Q42FLLLPHZARBERYPVUK2KBA0JJRA1RHOXG">Silk to Silk (Clearance=0.1mm) (All),(All)</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDTSKP51CUPHOKI1YJYJKJJDCQEE0DC2SBUWFOW0PKG5YRXFNN2R4">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID1P0PCQZGS0FEJSHKXB0HCNHFDBO4CI5YCDEP4DEOBKATKGDXPKUM">Board Clearance Constraint (Gap=0mm) (All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDUZURFCJFUVOP3NYTLW0Y5KNQDKFSDLJJMVWKQCZSY0AOIMCJD5K">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">71</td>
+</tr>
+</table><br><a name="IDYE2UMX1WNNK0GCUUPBZQL3L4MZ4PBNWHYA30QHR3OMTZZI3X3FH"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=0.1mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3245.438mil|Location2.X=3250.625mil|Location1.Y=3919.005mil|Location2.Y=3924.192mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3245.438mil|Location2.X=3250.625mil|Location1.Y=3919.005mil|Location2.Y=3924.192mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.081mm &lt; 0.1mm) Between Pad D2-3(83.1mm,99.187mm) on Top Layer And Via (82.5mm,100mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.081mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3823.208mil|Location2.X=3829.981mil|Location1.Y=3942.031mil|Location2.Y=3949.256mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3823.208mil|Location2.X=3829.981mil|Location1.Y=3942.031mil|Location2.Y=3949.256mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.054mm &lt; 0.1mm) Between Pad J3-4(96.52mm,100.584mm) on Multi-Layer And Via (97.5mm,100mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.054mm] / [Bottom Solder] Mask Sliver [0.054mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4461.527mil|Location2.X=4468.481mil|Location1.Y=3386.655mil|Location2.Y=3393.679mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4461.527mil|Location2.X=4468.481mil|Location1.Y=3386.655mil|Location2.Y=3393.679mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-1(113.008mm,85.353mm) on Top Layer And Pad U1-2(112.654mm,85.706mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4336.252mil|Location2.X=4343.206mil|Location1.Y=3511.93mil|Location2.Y=3518.954mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4336.252mil|Location2.X=4343.206mil|Location1.Y=3511.93mil|Location2.Y=3518.954mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-10(109.826mm,88.535mm) on Top Layer And Pad U1-11(109.472mm,88.888mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4350.172mil|Location2.X=4357.125mil|Location1.Y=3498.01mil|Location2.Y=3505.035mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4350.172mil|Location2.X=4357.125mil|Location1.Y=3498.01mil|Location2.Y=3505.035mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-10(109.826mm,88.535mm) on Top Layer And Pad U1-9(110.18mm,88.181mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4322.333mil|Location2.X=4329.287mil|Location1.Y=3525.849mil|Location2.Y=3532.874mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4322.333mil|Location2.X=4329.287mil|Location1.Y=3525.849mil|Location2.Y=3532.874mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-11(109.472mm,88.888mm) on Top Layer And Pad U1-12(109.119mm,89.242mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4308.413mil|Location2.X=4315.367mil|Location1.Y=3539.769mil|Location2.Y=3546.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4308.413mil|Location2.X=4315.367mil|Location1.Y=3539.769mil|Location2.Y=3546.793mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-12(109.119mm,89.242mm) on Top Layer And Pad U1-13(108.765mm,89.595mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4294.494mil|Location2.X=4301.448mil|Location1.Y=3553.688mil|Location2.Y=3560.713mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4294.494mil|Location2.X=4301.448mil|Location1.Y=3553.688mil|Location2.Y=3560.713mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-13(108.765mm,89.595mm) on Top Layer And Pad U1-14(108.412mm,89.949mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.574mil|Location2.X=4287.528mil|Location1.Y=3567.608mil|Location2.Y=3574.632mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.574mil|Location2.X=4287.528mil|Location1.Y=3567.608mil|Location2.Y=3574.632mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-14(108.412mm,89.949mm) on Top Layer And Pad U1-15(108.058mm,90.302mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4266.655mil|Location2.X=4273.609mil|Location1.Y=3581.527mil|Location2.Y=3588.551mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4266.655mil|Location2.X=4273.609mil|Location1.Y=3581.527mil|Location2.Y=3588.551mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-15(108.058mm,90.302mm) on Top Layer And Pad U1-16(107.705mm,90.656mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4098.158mil|Location2.X=4105.182mil|Location1.Y=3579.76mil|Location2.Y=3586.714mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4098.158mil|Location2.X=4105.182mil|Location1.Y=3579.76mil|Location2.Y=3586.714mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-17(104.893mm,90.656mm) on Top Layer And Pad U1-18(104.54mm,90.302mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4084.238mil|Location2.X=4091.263mil|Location1.Y=3565.841mil|Location2.Y=3572.795mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4084.238mil|Location2.X=4091.263mil|Location1.Y=3565.841mil|Location2.Y=3572.795mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-18(104.54mm,90.302mm) on Top Layer And Pad U1-19(104.186mm,89.949mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4070.319mil|Location2.X=4077.343mil|Location1.Y=3551.922mil|Location2.Y=3558.875mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4070.319mil|Location2.X=4077.343mil|Location1.Y=3551.922mil|Location2.Y=3558.875mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-19(104.186mm,89.949mm) on Top Layer And Pad U1-20(103.833mm,89.595mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4447.608mil|Location2.X=4454.561mil|Location1.Y=3400.575mil|Location2.Y=3407.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4447.608mil|Location2.X=4454.561mil|Location1.Y=3400.575mil|Location2.Y=3407.599mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-2(112.654mm,85.706mm) on Top Layer And Pad U1-3(112.301mm,86.06mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4056.399mil|Location2.X=4063.424mil|Location1.Y=3538.002mil|Location2.Y=3544.956mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4056.399mil|Location2.X=4063.424mil|Location1.Y=3538.002mil|Location2.Y=3544.956mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-20(103.833mm,89.595mm) on Top Layer And Pad U1-21(103.479mm,89.242mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4042.48mil|Location2.X=4049.504mil|Location1.Y=3524.083mil|Location2.Y=3531.036mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4042.48mil|Location2.X=4049.504mil|Location1.Y=3524.083mil|Location2.Y=3531.036mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-21(103.479mm,89.242mm) on Top Layer And Pad U1-22(103.126mm,88.888mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4028.561mil|Location2.X=4035.585mil|Location1.Y=3510.163mil|Location2.Y=3517.117mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4028.561mil|Location2.X=4035.585mil|Location1.Y=3510.163mil|Location2.Y=3517.117mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-22(103.126mm,88.888mm) on Top Layer And Pad U1-23(102.772mm,88.535mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4014.641mil|Location2.X=4021.666mil|Location1.Y=3496.244mil|Location2.Y=3503.198mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4014.641mil|Location2.X=4021.666mil|Location1.Y=3496.244mil|Location2.Y=3503.198mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-23(102.772mm,88.535mm) on Top Layer And Pad U1-24(102.418mm,88.181mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.722mil|Location2.X=4007.746mil|Location1.Y=3482.325mil|Location2.Y=3489.278mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.722mil|Location2.X=4007.746mil|Location1.Y=3482.325mil|Location2.Y=3489.278mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-24(102.418mm,88.181mm) on Top Layer And Pad U1-25(102.065mm,87.828mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3986.802mil|Location2.X=3993.827mil|Location1.Y=3468.405mil|Location2.Y=3475.359mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3986.802mil|Location2.X=3993.827mil|Location1.Y=3468.405mil|Location2.Y=3475.359mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-25(102.065mm,87.828mm) on Top Layer And Pad U1-26(101.711mm,87.474mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3972.883mil|Location2.X=3979.907mil|Location1.Y=3454.486mil|Location2.Y=3461.439mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3972.883mil|Location2.X=3979.907mil|Location1.Y=3454.486mil|Location2.Y=3461.439mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-26(101.711mm,87.474mm) on Top Layer And Pad U1-27(101.358mm,87.12mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3958.963mil|Location2.X=3965.988mil|Location1.Y=3440.566mil|Location2.Y=3447.52mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3958.963mil|Location2.X=3965.988mil|Location1.Y=3440.566mil|Location2.Y=3447.52mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-27(101.358mm,87.12mm) on Top Layer And Pad U1-28(101.004mm,86.767mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3945.044mil|Location2.X=3952.068mil|Location1.Y=3426.647mil|Location2.Y=3433.6mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3945.044mil|Location2.X=3952.068mil|Location1.Y=3426.647mil|Location2.Y=3433.6mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-28(101.004mm,86.767mm) on Top Layer And Pad U1-29(100.651mm,86.413mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3931.125mil|Location2.X=3938.149mil|Location1.Y=3412.727mil|Location2.Y=3419.681mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3931.125mil|Location2.X=3938.149mil|Location1.Y=3412.727mil|Location2.Y=3419.681mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-29(100.651mm,86.413mm) on Top Layer And Pad U1-30(100.297mm,86.06mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4433.688mil|Location2.X=4440.642mil|Location1.Y=3414.494mil|Location2.Y=3421.518mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4433.688mil|Location2.X=4440.642mil|Location1.Y=3414.494mil|Location2.Y=3421.518mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-3(112.301mm,86.06mm) on Top Layer And Pad U1-4(111.947mm,86.413mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3917.205mil|Location2.X=3924.23mil|Location1.Y=3398.808mil|Location2.Y=3405.762mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3917.205mil|Location2.X=3924.23mil|Location1.Y=3398.808mil|Location2.Y=3405.762mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-30(100.297mm,86.06mm) on Top Layer And Pad U1-31(99.944mm,85.706mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3903.286mil|Location2.X=3910.31mil|Location1.Y=3384.889mil|Location2.Y=3391.842mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3903.286mil|Location2.X=3910.31mil|Location1.Y=3384.889mil|Location2.Y=3391.842mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-31(99.944mm,85.706mm) on Top Layer And Pad U1-32(99.59mm,85.353mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3947.177mil|Location2.X=3954.13mil|Location1.Y=3262.048mil|Location2.Y=3269.073mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3947.177mil|Location2.X=3954.13mil|Location1.Y=3262.048mil|Location2.Y=3269.073mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-33(99.59mm,82.541mm) on Top Layer And Pad U1-34(99.944mm,82.188mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3961.096mil|Location2.X=3968.05mil|Location1.Y=3248.129mil|Location2.Y=3255.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3961.096mil|Location2.X=3968.05mil|Location1.Y=3248.129mil|Location2.Y=3255.153mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-34(99.944mm,82.188mm) on Top Layer And Pad U1-35(100.297mm,81.834mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3975.015mil|Location2.X=3981.969mil|Location1.Y=3234.21mil|Location2.Y=3241.234mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3975.015mil|Location2.X=3981.969mil|Location1.Y=3234.21mil|Location2.Y=3241.234mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-35(100.297mm,81.834mm) on Top Layer And Pad U1-36(100.651mm,81.481mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3988.935mil|Location2.X=3995.888mil|Location1.Y=3220.29mil|Location2.Y=3227.314mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3988.935mil|Location2.X=3995.888mil|Location1.Y=3220.29mil|Location2.Y=3227.314mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-36(100.651mm,81.481mm) on Top Layer And Pad U1-37(101.004mm,81.127mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4002.854mil|Location2.X=4009.808mil|Location1.Y=3206.371mil|Location2.Y=3213.395mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4002.854mil|Location2.X=4009.808mil|Location1.Y=3206.371mil|Location2.Y=3213.395mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-37(101.004mm,81.127mm) on Top Layer And Pad U1-38(101.358mm,80.774mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.774mil|Location2.X=4023.727mil|Location1.Y=3192.451mil|Location2.Y=3199.476mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.774mil|Location2.X=4023.727mil|Location1.Y=3192.451mil|Location2.Y=3199.476mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-38(101.358mm,80.774mm) on Top Layer And Pad U1-39(101.711mm,80.42mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4030.693mil|Location2.X=4037.647mil|Location1.Y=3178.532mil|Location2.Y=3185.556mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4030.693mil|Location2.X=4037.647mil|Location1.Y=3178.532mil|Location2.Y=3185.556mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-39(101.711mm,80.42mm) on Top Layer And Pad U1-40(102.065mm,80.066mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4419.769mil|Location2.X=4426.722mil|Location1.Y=3428.413mil|Location2.Y=3435.438mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4419.769mil|Location2.X=4426.722mil|Location1.Y=3428.413mil|Location2.Y=3435.438mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-4(111.947mm,86.413mm) on Top Layer And Pad U1-5(111.594mm,86.767mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4044.613mil|Location2.X=4051.566mil|Location1.Y=3164.613mil|Location2.Y=3171.637mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4044.613mil|Location2.X=4051.566mil|Location1.Y=3164.613mil|Location2.Y=3171.637mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-40(102.065mm,80.066mm) on Top Layer And Pad U1-41(102.418mm,79.713mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4058.532mil|Location2.X=4065.486mil|Location1.Y=3150.693mil|Location2.Y=3157.717mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4058.532mil|Location2.X=4065.486mil|Location1.Y=3150.693mil|Location2.Y=3157.717mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-41(102.418mm,79.713mm) on Top Layer And Pad U1-42(102.772mm,79.359mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4072.451mil|Location2.X=4079.405mil|Location1.Y=3136.774mil|Location2.Y=3143.798mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4072.451mil|Location2.X=4079.405mil|Location1.Y=3136.774mil|Location2.Y=3143.798mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-42(102.772mm,79.359mm) on Top Layer And Pad U1-43(103.126mm,79.006mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.371mil|Location2.X=4093.324mil|Location1.Y=3122.854mil|Location2.Y=3129.878mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4086.371mil|Location2.X=4093.324mil|Location1.Y=3122.854mil|Location2.Y=3129.878mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-43(103.126mm,79.006mm) on Top Layer And Pad U1-44(103.479mm,78.652mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4100.29mil|Location2.X=4107.244mil|Location1.Y=3108.935mil|Location2.Y=3115.959mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4100.29mil|Location2.X=4107.244mil|Location1.Y=3108.935mil|Location2.Y=3115.959mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-44(103.479mm,78.652mm) on Top Layer And Pad U1-45(103.833mm,78.299mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4114.21mil|Location2.X=4121.163mil|Location1.Y=3095.015mil|Location2.Y=3102.04mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4114.21mil|Location2.X=4121.163mil|Location1.Y=3095.015mil|Location2.Y=3102.04mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-45(103.833mm,78.299mm) on Top Layer And Pad U1-46(104.186mm,77.945mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4128.129mil|Location2.X=4135.083mil|Location1.Y=3081.096mil|Location2.Y=3088.12mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4128.129mil|Location2.X=4135.083mil|Location1.Y=3081.096mil|Location2.Y=3088.12mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-46(104.186mm,77.945mm) on Top Layer And Pad U1-47(104.54mm,77.592mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4142.048mil|Location2.X=4149.002mil|Location1.Y=3067.177mil|Location2.Y=3074.201mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4142.048mil|Location2.X=4149.002mil|Location1.Y=3067.177mil|Location2.Y=3074.201mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-47(104.54mm,77.592mm) on Top Layer And Pad U1-48(104.893mm,77.238mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4222.764mil|Location2.X=4229.789mil|Location1.Y=3065.41mil|Location2.Y=3072.363mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4222.764mil|Location2.X=4229.789mil|Location1.Y=3065.41mil|Location2.Y=3072.363mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-49(107.705mm,77.238mm) on Top Layer And Pad U1-50(108.058mm,77.592mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4405.849mil|Location2.X=4412.803mil|Location1.Y=3442.333mil|Location2.Y=3449.357mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4405.849mil|Location2.X=4412.803mil|Location1.Y=3442.333mil|Location2.Y=3449.357mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-5(111.594mm,86.767mm) on Top Layer And Pad U1-6(111.24mm,87.12mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4236.684mil|Location2.X=4243.708mil|Location1.Y=3079.329mil|Location2.Y=3086.283mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4236.684mil|Location2.X=4243.708mil|Location1.Y=3079.329mil|Location2.Y=3086.283mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-50(108.058mm,77.592mm) on Top Layer And Pad U1-51(108.412mm,77.945mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4250.603mil|Location2.X=4257.628mil|Location1.Y=3093.249mil|Location2.Y=3100.202mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4250.603mil|Location2.X=4257.628mil|Location1.Y=3093.249mil|Location2.Y=3100.202mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-51(108.412mm,77.945mm) on Top Layer And Pad U1-52(108.765mm,78.299mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4264.523mil|Location2.X=4271.547mil|Location1.Y=3107.168mil|Location2.Y=3114.122mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4264.523mil|Location2.X=4271.547mil|Location1.Y=3107.168mil|Location2.Y=3114.122mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-52(108.765mm,78.299mm) on Top Layer And Pad U1-53(109.119mm,78.652mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4278.442mil|Location2.X=4285.466mil|Location1.Y=3121.088mil|Location2.Y=3128.041mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4278.442mil|Location2.X=4285.466mil|Location1.Y=3121.088mil|Location2.Y=3128.041mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-53(109.119mm,78.652mm) on Top Layer And Pad U1-54(109.472mm,79.006mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4292.361mil|Location2.X=4299.386mil|Location1.Y=3135.007mil|Location2.Y=3141.961mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4292.361mil|Location2.X=4299.386mil|Location1.Y=3135.007mil|Location2.Y=3141.961mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-54(109.472mm,79.006mm) on Top Layer And Pad U1-55(109.826mm,79.359mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4306.281mil|Location2.X=4313.305mil|Location1.Y=3148.926mil|Location2.Y=3155.88mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4306.281mil|Location2.X=4313.305mil|Location1.Y=3148.926mil|Location2.Y=3155.88mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-55(109.826mm,79.359mm) on Top Layer And Pad U1-56(110.18mm,79.713mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4320.2mil|Location2.X=4327.225mil|Location1.Y=3162.846mil|Location2.Y=3169.8mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4320.2mil|Location2.X=4327.225mil|Location1.Y=3162.846mil|Location2.Y=3169.8mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-56(110.18mm,79.713mm) on Top Layer And Pad U1-57(110.533mm,80.066mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4334.12mil|Location2.X=4341.144mil|Location1.Y=3176.765mil|Location2.Y=3183.719mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4334.12mil|Location2.X=4341.144mil|Location1.Y=3176.765mil|Location2.Y=3183.719mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-57(110.533mm,80.066mm) on Top Layer And Pad U1-58(110.887mm,80.42mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4348.039mil|Location2.X=4355.064mil|Location1.Y=3190.685mil|Location2.Y=3197.638mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4348.039mil|Location2.X=4355.064mil|Location1.Y=3190.685mil|Location2.Y=3197.638mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-58(110.887mm,80.42mm) on Top Layer And Pad U1-59(111.24mm,80.774mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4361.959mil|Location2.X=4368.983mil|Location1.Y=3204.604mil|Location2.Y=3211.558mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4361.959mil|Location2.X=4368.983mil|Location1.Y=3204.604mil|Location2.Y=3211.558mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-59(111.24mm,80.774mm) on Top Layer And Pad U1-60(111.594mm,81.127mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4391.93mil|Location2.X=4398.884mil|Location1.Y=3456.252mil|Location2.Y=3463.276mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4391.93mil|Location2.X=4398.884mil|Location1.Y=3456.252mil|Location2.Y=3463.276mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-6(111.24mm,87.12mm) on Top Layer And Pad U1-7(110.887mm,87.474mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4375.878mil|Location2.X=4382.902mil|Location1.Y=3218.524mil|Location2.Y=3225.477mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4375.878mil|Location2.X=4382.902mil|Location1.Y=3218.524mil|Location2.Y=3225.477mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-60(111.594mm,81.127mm) on Top Layer And Pad U1-61(111.947mm,81.481mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4389.797mil|Location2.X=4396.822mil|Location1.Y=3232.443mil|Location2.Y=3239.397mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4389.797mil|Location2.X=4396.822mil|Location1.Y=3232.443mil|Location2.Y=3239.397mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-61(111.947mm,81.481mm) on Top Layer And Pad U1-62(112.301mm,81.834mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4387.443mil|Location2.X=4394.449mil|Location1.Y=3233.958mil|Location2.Y=3240.936mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4387.443mil|Location2.X=4394.449mil|Location1.Y=3233.958mil|Location2.Y=3240.936mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.076mm &lt; 0.1mm) Between Pad U1-61(111.947mm,81.481mm) on Top Layer And Via (111.25mm,82.5mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.076mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4403.717mil|Location2.X=4410.741mil|Location1.Y=3246.362mil|Location2.Y=3253.316mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4403.717mil|Location2.X=4410.741mil|Location1.Y=3246.362mil|Location2.Y=3253.316mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-62(112.301mm,81.834mm) on Top Layer And Pad U1-63(112.654mm,82.188mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4389.872mil|Location2.X=4396.699mil|Location1.Y=3236.502mil|Location2.Y=3243.658mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4389.872mil|Location2.X=4396.699mil|Location1.Y=3236.502mil|Location2.Y=3243.658mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.081mm &lt; 0.1mm) Between Pad U1-62(112.301mm,81.834mm) on Top Layer And Via (111.25mm,82.5mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.081mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4417.636mil|Location2.X=4424.661mil|Location1.Y=3260.282mil|Location2.Y=3267.235mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4417.636mil|Location2.X=4424.661mil|Location1.Y=3260.282mil|Location2.Y=3267.235mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-63(112.654mm,82.188mm) on Top Layer And Pad U1-64(113.008mm,82.541mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4378.011mil|Location2.X=4384.964mil|Location1.Y=3470.172mil|Location2.Y=3477.196mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4378.011mil|Location2.X=4384.964mil|Location1.Y=3470.172mil|Location2.Y=3477.196mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-7(110.887mm,87.474mm) on Top Layer And Pad U1-8(110.533mm,87.828mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4364.091mil|Location2.X=4371.045mil|Location1.Y=3484.091mil|Location2.Y=3491.115mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4364.091mil|Location2.X=4371.045mil|Location1.Y=3484.091mil|Location2.Y=3491.115mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.098mm &lt; 0.1mm) Between Pad U1-8(110.533mm,87.828mm) on Top Layer And Pad U1-9(110.18mm,88.181mm) on Top Layer [Top Solder] Mask Sliver [0.098mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4667.407mil|Location2.X=4672.593mil|Location1.Y=3486.552mil|Location2.Y=3491.739mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4667.407mil|Location2.X=4672.593mil|Location1.Y=3486.552mil|Location2.Y=3491.739mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.1mm) Between Pad Y1-1(119.105mm,88.136mm) on Top Layer And Pad Y1-4(118.131mm,88.136mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4667.407mil|Location2.X=4672.593mil|Location1.Y=3536.71mil|Location2.Y=3541.897mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4667.407mil|Location2.X=4672.593mil|Location1.Y=3536.71mil|Location2.Y=3541.897mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.097mm &lt; 0.1mm) Between Pad Y1-2(119.105mm,89.41mm) on Top Layer And Pad Y1-3(118.131mm,89.41mm) on Top Layer [Top Solder] Mask Sliver [0.097mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDPRB3UFHPROLUTYD3Q42FLLLPHZARBERYPVUK2KBA0JJRA1RHOXG"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.1mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3438.51mil|Location2.X=3442.135mil|Location1.Y=3783.518mil|Location2.Y=3787.143mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3438.51mil|Location2.X=3442.135mil|Location1.Y=3783.518mil|Location2.Y=3787.143mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "*" (86.538mm,95.936mm) on Top Overlay And Track (87.503mm,96.19mm)(89.535mm,96.19mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID1P0PCQZGS0FEJSHKXB0HCNHFDBO4CI5YCDEP4DEOBKATKGDXPKUM"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Board Clearance Constraint (Gap=0mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3864.399mil|Location2.X=3875.649mil|Location1.Y=2844.734mil|Location2.Y=2855.984mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3864.399mil|Location2.X=3875.649mil|Location1.Y=2844.734mil|Location2.Y=2855.984mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.236mm &lt; 0.254mm) Between Board Edge And Text "C10" (98.553mm,72.771mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3002.891mil|Location2.X=3014.141mil|Location1.Y=3218.903mil|Location2.Y=3230.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3002.891mil|Location2.X=3014.141mil|Location1.Y=3218.903mil|Location2.Y=3230.153mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.191mm &lt; 0.254mm) Between Board Edge And Track (76.612mm,81.903mm)(76.612mm,93.103mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3002.891mil|Location2.X=3014.141mil|Location1.Y=3218.903mil|Location2.Y=3230.153mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3002.891mil|Location2.X=3014.141mil|Location1.Y=3218.903mil|Location2.Y=3230.153mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.191mm &lt; 0.254mm) Between Board Edge And Track (76.612mm,81.903mm)(77.607mm,81.903mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3002.891mil|Location2.X=3014.141mil|Location1.Y=3659.847mil|Location2.Y=3671.097mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Public\Documents\Altium\RAD_V3_MCU\RAD_V3_MCU\RAD_V3_MCU.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3002.891mil|Location2.X=3014.141mil|Location1.Y=3659.847mil|Location2.Y=3671.097mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.191mm &lt; 0.254mm) Between Board Edge And Track (76.612mm,93.103mm)(77.607mm,93.103mm) on Top Overlay </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

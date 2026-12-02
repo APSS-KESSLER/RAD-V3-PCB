@@ -1,0 +1,10 @@
+Change Component Comment : Designator=J3 Old Comment=Header through hole 4 pin New Comment=HDR,2.54mm,1x4
+Change Component Kind : Designator=J3 Old Kind=Standard New Kind=Standard (No BOM)
+Added Pin To Net: NetName=OBC_STE Pin=J3-1
+Added Pin To Net: NetName=OBC_CLK Pin=J3-2
+Added Pin To Net: NetName=OBC_MOSI Pin=J3-3
+Added Pin To Net: NetName=OBC_MISO Pin=J3-4
+Add Pin To Net: Unknown Pin: Pin L1-2
+Add Net: Net with name "NetD1_1" already exists
+Added Member To Class: ClassName=RAD_V3_MCU Member=Component D1 B38G3RGB-10D0003H2U1930
+Add Class Member: Failed to add class member : Component L1 2.7uH
