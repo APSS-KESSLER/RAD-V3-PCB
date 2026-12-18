@@ -1,7 +1,7 @@
 Protel Design System Design Rule Check
 PCB File : C:\Users\Nathaniel Brown\Downloads\RAD-V3-PCB\RAD_V3_Signal_Conditioning\RAD_V3_Signal_Conditioning.PcbDoc
-Date     : 19/11/2026
-Time     : 12:49:56 pm
+Date     : 19/12/2026
+Time     : 10:52:56 am
 
 Processing Rule : Clearance Constraint (Gap=0.152mm) (All),(All)
 Rule Violations :0
@@ -46,15 +46,12 @@ Processing Rule : Net Antennae (Tolerance=0mm) (All)
 Rule Violations :0
 
 Processing Rule : Board Clearance Constraint (Gap=0mm) (All)
-   Violation between Board Outline Clearance(Outline Edge): (0.232mm < 0.254mm) Between Board Edge And Track (143.498mm,38.305mm)(143.498mm,39.3mm) on Top Overlay 
-   Violation between Board Outline Clearance(Outline Edge): (0.232mm < 0.254mm) Between Board Edge And Track (143.498mm,38.305mm)(154.698mm,38.305mm) on Top Overlay 
-   Violation between Board Outline Clearance(Outline Edge): (0.232mm < 0.254mm) Between Board Edge And Track (154.698mm,38.305mm)(154.698mm,39.3mm) on Top Overlay 
-Rule Violations :3
+Rule Violations :0
 
 Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)
 Rule Violations :0
 
 
-Violations Detected : 3
+Violations Detected : 0
 Waived Violations : 0
 Time Elapsed        : 00:00:00
